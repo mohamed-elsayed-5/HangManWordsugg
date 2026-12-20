@@ -88,3 +88,27 @@ bool Trie::loadWords(const string& filename) {
     file.close();
     return true;
 }
+
+// Search for matching words.
+vector<string> Trie::patternSearch(string pattern) const {
+    vector<string> results;
+
+    if (pattern.empty()) {
+        return results;
+    }
+
+    // Convert uppercase and check the pattern.
+    for (int i = 0; i < pattern.size(); i++) {
+
+        if (pattern[i] >= 'A' && pattern[i] <= 'Z') {
+            pattern[i] = pattern[i] - 'A' + 'a';
+        }
+
+        if (pattern[i] != '_' &&
+            (pattern[i] < 'a' || pattern[i] > 'z')) {
+            return results;
+        }
+    }
+
+    return results;
+}
