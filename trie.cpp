@@ -24,6 +24,19 @@ Trie::~Trie() {
     clear(root);
 }
 
+// Delete all Trie nodes.
+void Trie::clear(Node* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    for (int i = 0; i < 26; i++) {
+        clear(node->children[i]);
+    }
+
+    delete node;
+}
+
 // Insert a word.
 void Trie::insert(string word) {
     if (word.empty()) {
@@ -56,4 +69,22 @@ void Trie::insert(string word) {
     }
 
     current->isEnd = true;
+}
+
+// Read words from the file.
+bool Trie::loadWords(const string& filename) {
+    ifstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    string word;
+
+    while (file >> word) {
+        insert(word);
+    }
+
+    file.close();
+    return true;
 }
