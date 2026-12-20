@@ -110,5 +110,46 @@ vector<string> Trie::patternSearch(string pattern) const {
         }
     }
 
+    // Store a node and its current word.
+    struct State {
+        Node* node;
+        string word;
+    };
+
+    vector<State> current;
+    current.push_back({ root, "" });
+
+    // Search one letter at a time.
+    for (char letter : pattern) {
+        vector<State> next;
+
+        for (int j = 0; j < current.size(); j++) {
+            for (int i = 0; i < 26; i++) {
+
+                char c = 'a' + i;
+
+                if (current[j].node->children[i] != nullptr) {
+                    if (letter == '_' || letter == c) {
+
+                        State s;
+                        s.node = current[j].node->children[i];
+                        s.word = current[j].word + c;
+
+                        next.push_back(s);
+                    }
+                }
+            }
+        }
+
+        current = next;
+    }
+
+    // Add only complete words.
+    for (int i = 0; i < current.size(); i++) {
+        if (current[i].node->isEnd) {
+            results.push_back(current[i].word);
+        }
+    }
+
     return results;
 }
